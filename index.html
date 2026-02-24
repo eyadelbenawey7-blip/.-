@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Her Only Realm</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+margin:0;
+padding:0;
+background:#0b0b0f;
+color:#f5f3ef;
+font-family:'Cormorant Garamond', serif;
+overflow:hidden;
+}
+
+.screen {
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:opacity 1.8s ease, transform 1.8s ease;
+}
+
+.hidden {
+opacity:0;
+transform:scale(1.05);
+pointer-events:none;
+}
+
+h1 {
+font-family:'Playfair Display', serif;
+font-size:2.5rem;
+color:#d4af37;
+text-align:center;
+margin-bottom:30px;
+letter-spacing:1px;
+}
+
+input {
+background:transparent;
+border:1px solid #d4af37;
+padding:12px 20px;
+color:white;
+font-size:1rem;
+text-align:center;
+outline:none;
+border-radius:30px;
+}
+
+button {
+margin-top:20px;
+padding:10px 25px;
+border:none;
+background:#d4af37;
+color:#0b0b0f;
+font-family:'Poppins';
+border-radius:30px;
+cursor:pointer;
+transition:0.4s;
+}
+
+button:hover {
+box-shadow:0 0 20px rgba(212,175,55,0.6);
+}
+
+#mainContent {
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#0b0b0f;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+opacity:0;
+transition:opacity 3s ease;
+}
+
+.glow {
+animation:glowEffect 3s ease forwards;
+}
+
+@keyframes glowEffect {
+0% {filter:brightness(0);}
+100% {filter:brightness(1.2);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="loginScreen">
+<h1>هذا المكان لم يُخلق إلا لقلبٍ واحد…</h1>
+<input type="password" id="password" placeholder="أدخلي السر الذي يخصكِ وحدكِ">
+<button onclick="enterSite()">دخول</button>
+</div>
+
+<div id="mainContent">
+<h1>أخيرًا… وصلتِ.</h1>
+<p style="opacity:0.8">كنتِ دائمًا الوجهة…</p>
+</div>
+
+<audio id="bgMusic" src="romantic.mp3"></audio>
+
+<script>
+
+const correctPassword = "MyQueen2026";
+
+function enterSite(){
+let input = document.getElementById("password").value;
+if(input === correctPassword){
+
+document.getElementById("loginScreen").classList.add("hidden");
+
+setTimeout(()=>{
+document.getElementById("mainContent").style.opacity = "1";
+document.getElementById("mainContent").classList.add("glow");
+document.getElementById("bgMusic").play();
+},1800);
+
+}else{
+alert("ليس بعد… جرّبي مرة أخرى ❤️");
+}
+}
+
+</script>
+
+</body>
+</html>
